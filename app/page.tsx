@@ -1,5 +1,6 @@
 import Navbar from "@/components/NavBar";
 import History from "@/components/History";
+import Gallery from "@/components/Gallery";
 
 export default function Home() {
   return (
@@ -25,6 +26,8 @@ export default function Home() {
       <History />
 
       {/* Other sections can go here... */}
+
+      <Gallery />
     </main>
   );
 }
