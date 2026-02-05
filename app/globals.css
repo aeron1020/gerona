@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+@theme {
+  /* This maps the variables so Tailwind creates classes like text-ocean-900 */
+  --color-ocean-900: #0f172a;
+  --color-ocean-700: #1e293b;
+  --color-ocean-500: #3b82f6;
+  --color-ocean-accent: #0ea5e9;
+
+  --shadow-glass: 0 8px 32px 0 rgba(15, 23, 42, 0.15);
+}
+
+:root {
+  --foreground-rgb: 15, 23, 42;
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background: linear-gradient(145deg, #f8fafc 0%, #e0f2fe 40%, #bae6fd 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+  margin: 0;
+  font-family: sans-serif;
+}
+
+@utility glass {
+  background-color: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: var(--shadow-glass);
+}
+
+@utility glass-dark {
+  background-color: rgba(15, 23, 42, 0.05);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  box-shadow: var(--shadow-glass);
+}
