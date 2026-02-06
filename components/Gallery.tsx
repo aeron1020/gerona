@@ -241,7 +241,7 @@ const PlaceCard = ({ item, index }: { item: any; index: number }) => {
   const opacity = useTransform(scrollYProgress, [0.15, 0.35, 0.7, 0.9], [0, 1, 1, 0]);
 
   // Rolling Mini Gallery
-  const xRoll = useTransform(smoothProgress, [0.2, 0.8], ["15%", "-15%"]);
+  const xRoll = useTransform(smoothProgress, [0.2, 0.8], ["80%", "-80%"]);
 
   return (
     <div ref={containerRef} className="h-[250vh] relative">
@@ -251,9 +251,9 @@ const PlaceCard = ({ item, index }: { item: any; index: number }) => {
           <img
             src={item.img}
             alt={item.title}
-            className="w-full h-full object-cover brightness-[0.35]"
+            className="w-full h-full object-cover brightness-[0.50]"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-ocean-900/60 via-transparent to-ocean-900/90" />
+          <div className="absolute inset-0 bg-gradient-to-b from-ocean-900/30 via-transparent to-ocean-900/60" />
         </motion.div>
 
         {/* Main Story Content */}
@@ -320,10 +320,10 @@ export default function PlacesToVisit() {
       title: "St. Catherine",
       category: "The Spiritual Anchor",
       desc: "An 1844 cornerstone of faith, the soul of Gerona's heritage.",
-      img: "https://geronatarlac.gov.ph/wp-content/uploads/2020/12/9493696084_f9b8dd597b_b.jpg",
+      img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiF51FBy8iowGytiQGSxPYjXh-ktcwYM8-aSqaouJRVXLGDU_tMcjYS89OJwFMBe90dvTdyLebZ13hyFNu4oB-eeBYFSeXN-xWf1qc_DNsfEHHxXe7lt1XLY1xtEl9V6_cka3kP1NqtARTwRFKVES9o_7rI9y6pAqSJnTu47i0eJlkgaJXiqnYm7xSYlw/s2048/Saint%20Catherine%20of%20Alexandria%20Parish%20-%20Gerona,%20Tarlac.jpg",
       subImages: [
         "https://scontent.fcrk1-2.fna.fbcdn.net/v/t39.30808-6/593256598_1325587992912869_5474903782930946189_n.jpg?_nc_cat=110&ccb=1-7&_nc_sid=f727a1&_nc_eui2=AeGPKscwjyZRNZSi6GSsuTZNlahMlCaGHv-VqEyUJoYe_0QVXwZXDYDDC3ee3ve2d3Qao__RALbTM6_JWSrIsbHN&_nc_ohc=ZpwSI6PjTLYQ7kNvwFI6nWi&_nc_oc=AdmMAoQFDmn5lFjl0BkwQHGRWlECdXuGdChsBRnAY91Hr_nrLBPtmDomc_3JXqzTb5s&_nc_zt=23&_nc_ht=scontent.fcrk1-2.fna&_nc_gid=NMPJlVpAKDk-zMKv9B4WLw&oh=00_Afv-XDCmPBkaYAJGRiWKKE-ohcSTNjzwhXxrKbRtWrqnDg&oe=698A53EB",
-        "https://lh3.googleusercontent.com/gps-cs-s/AHVAweovRiBOM1jdi3xUL_y0vZBNugs0N5qhVQt21KilrxQVCtyffEGHGWYao0JseDj5Ahlcd5EEGuXhw39CglceFVRoAD6fSzFxxMHvc0oYoMzZQabTbIy_-pohIg0uIhtC_p3b3kiipg=s1360-w1360-h1020-rw",
+        "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhoravQOCV4V5Gvxtb1TPRKenglOMrS7pAKJQKH1haTV5ttqPgiO3dygBcOSCQz2DzOU6-Gf5ZhYzvO63CBEUw_U-5uORmioFaPjvCRfbwUP9sIlACWd4xiwhF58vo55x1LhLji23tEI7R8caQoL7L2lyZNI2gp9J7038qBucizXdROVWzW2yKhd7AegQ/s1080/Saint%20Catherine%20of%20Alexandria%20Parish%20-%20Gerona,%20Tarlac%20-%20Altar.jpg",
         "https://scontent.fcrk1-4.fna.fbcdn.net/v/t39.30808-6/594965337_1325597462911922_6796891635602373441_n.jpg?_nc_cat=102&ccb=1-7&_nc_sid=f727a1&_nc_eui2=AeGZmICL5yf9pBfs7gmRgM542Pv_XkdrhWPY-_9eR2uFY2JdPashxXMfNSQjdRTfwyobYADvqC7qIXxi8qauzDFz&_nc_ohc=kL6Gr9mcFx4Q7kNvwFOqkI7&_nc_oc=AdkSmbkjrPhq_J4FkzO9gdO2SsO39pAJHwp283XgzCfFX_ZFr3F9Llwl7-w7y0tMRHs&_nc_zt=23&_nc_ht=scontent.fcrk1-4.fna&_nc_gid=q-j86jMdbRr0X_8co94bQw&oh=00_Aft8JBmD_BEvW6mdoc1TcwXgC7RlME9BusRvvJj_tl4FWQ&oe=698A6B4B",
         "https://lh3.googleusercontent.com/gps-cs-s/AHVAwepkTzoAvLJz2dYgpKGbSoOJdsW4PW0EXTcZ-d5APR6EELIXjTQW8f9n5e3804AC1LQErc7zGfaBb08_2cB2rsYSgitWcUu537jziBT_XeRV1oIFXsUYe2B96ZNpbZkbgDRQCMyKng=s1360-w1360-h1020-rw"],
       fastFactTitle: "Architectural Heritage",
@@ -392,7 +392,7 @@ export default function PlacesToVisit() {
         <div className="absolute inset-0 z-0">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-ocean-500/20 via-transparent to-transparent animate-pulse" />
           <img
-            src="https://geronatarlac.gov.ph/wp-content/uploads/2020/12/Image-3.jpg"
+            src="https://scontent.fmnl13-3.fna.fbcdn.net/v/t39.30808-6/482063177_638718879113360_4276205203830857712_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeE6P0z_ZfaLTw58qwarTMJwJIBc2ynKaKIkgFzbKcpooizdpMz0Y5PrFgtqpZjewX17M1jQpJ4zfOAnZ0X90uUY&_nc_ohc=80GPK1mR6a0Q7kNvwGJjTch&_nc_oc=AdkNDNzdbc9eiIdaT7Pc04JS2i-GeMju0xoRRf474azkwFKAg7iJa3bSULeYScSxjK9eOLu0LSYs40YfsgpTultd&_nc_zt=23&_nc_ht=scontent.fmnl13-3.fna&_nc_gid=5atj5GBCjlEqZSIJmQG6sg&oh=00_AfuBZiXUPvdH62u75oh9K9wPOxYqi1f8uROP0pUk5guhVg&oe=698BA4BC"
             className="w-full h-full object-cover opacity-30 scale-110 blur-[2px]"
             alt="Background Texture"
           />
@@ -408,12 +408,12 @@ export default function PlacesToVisit() {
               Curated Experience
             </span>
 
-            <h2 className="relative text-7xl md:text-[10rem] font-black text-white tracking-tighter leading-none">
+            <h3 className="relative text-7xl md:text-[10rem] font-black text-white tracking-tighter leading-none">
               Places <br className="md:hidden" />
-              <span className="text-transparent bg-clip-text bg-gradient-to-b from-white via-white/50 to-transparent">
+              
                 to Visit.
-              </span>
-            </h2>
+           
+            </h3>
 
             <motion.p
               initial={{ opacity: 0 }}

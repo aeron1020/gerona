@@ -3,33 +3,43 @@ import { motion } from "framer-motion";
 import { useRef, useState } from "react";
 
 const eatSpots = [
+  
   {
-    name: "Roadside Grills",
-    location: "McArthur Highway",
-    img: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=800",
-    tag: "Authentic",
-    desc: "The soul of Gerona dining—freshly grilled meats and local favorites right by the highway.",
+    name: "Isdaan Floating Village",
+    location: "Brgy. Salapungan",
+    img: "https://lh3.googleusercontent.com/gps-cs-s/AHVAwepya7t8VbYllLf0-ekbkGxNVz8fFtw8M_LfqbC7eG8KXDgGXAZTnXDVLhZun3Z39r2ixQAC77q7g3dUGwkIF6ixCUNy5VFPLNxBg6g5GLb0eY0446mdaESQibDJPWe9mBb9oGKK=s1360-w1360-h1020-rw", 
+    tag: "Iconic Destination",
+    desc: "A sprawling floating sanctuary. Dine in bamboo huts over water while surrounded by giant sculptures and the legendary Tacsiyapo wall."
+  },
+  
+  {
+    name: "Sianing’s Food House",
+    location: "Poblacion III",
+    img: "https://lh3.googleusercontent.com/gps-cs-s/AHVAwervqn01bx33VYvGaHMK5sfrbMBBOMTqU2EwsXXy-c3K4HFDxSADT_p5QrTn4fAeWmPDSgXJcvhDp119wZJb07Ap5z39YWlMLtmHOtpkq0r7am3VF3uTpZoBJJ3WInkR0_1BR6wDJQ=s1360-w1360-h1020-rw", 
+    tag: "The Heritage Kitchen",
+    desc: "A roadside legend since 1970. Sianing's is the home of the best Bulalo in Tarlac, offering that authentic 'lutong-bahay' taste that spans generations."
   },
   {
-    name: "Farm-to-Table Cafes",
-    location: "Brgy. Pinasling",
-    img: "https://images.unsplash.com/photo-1559925393-8be0ec41b508?q=80&w=800",
-    tag: "Aesthetic",
-    desc: "Experience fresh coffee and organic meals surrounded by Gerona's lush greenery.",
+    name: "Gerona Food Ave",
+    location: "Poblacion III",
+    img: "https://lh3.googleusercontent.com/gps-cs-s/AHVAwep-Fl35npGCGCBTBAhBduCyAsrUu6VtLGLbZQmq9-Oa-EKdYwUmHi1sPY6W9CW0MdWkEusAvMNApye9wMwIW7BqNa1zSTU7JP-UFXo3j7RHe3tY8cxFG2V31kOfQGx2IQy1nxm6=s1360-w1360-h1020-rw", 
+    tag: "Street Food Hub",
+    desc: "The heartbeat of Gerona after dark. An open-air feast of local street flavors—from grilled delights to sweet treats—where the community meets to eat."
   },
   {
-    name: "Gerona Public Market",
-    location: "Poblacion",
-    img: "https://images.unsplash.com/photo-1533900298318-6b8da08a523e?q=80&w=800",
-    tag: "Local Scene",
-    desc: "The ultimate breakfast spot for authentic 'Tarlac-style' pancit and hot rice cakes.",
+    name: "Kape Tons",
+    location: "Brgy. Buenlag",
+    img: "https://lh3.googleusercontent.com/gps-cs-s/AHVAwepwiAtnd_CWP5Tv6eVfJwlMTLHqV6V0414d-4sRCkQoR3uWdXMzDqWuwFfKHsJAu8O6d0xQcrHoXyyKzE674V6CiijXu1XOYvs0GPQreqCqQCmxLQDeP17znoLsD89TjvHxkgOQBg=s1360-w1360-h1020-rw", 
+    tag: "The Hidden Gem",
+    desc: "Gerona's own 'Starbucks' in the heart of the barangay. A minimalist sanctuary offering premium coffee blends and a chic, quiet escape from the city rush."
   },
+  
   {
-    name: "Hidden Garden Restos",
-    location: "Various Locations",
-    img: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=800",
-    tag: "Must Visit",
-    desc: "Quiet, family-owned restaurants serving heirloom recipes in beautiful garden settings.",
+    name: "Kabsat Gerona",
+    location: "Poblacion II",
+    img: "https://scontent.fmnl13-4.fna.fbcdn.net/v/t39.30808-6/552649344_1221194253360882_4973721798756258169_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=103&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeEunAlSrEWqVVRBnEU-k_iEhvr_RroRKw-G-v9GuhErDxxzzjhuIpuUHISQzoG_fLvfafPW59yZM4RV9kn38cVn&_nc_ohc=8sj1HSdnGMsQ7kNvwHcg8Js&_nc_oc=AdlJ2PrY1Z1iPgEYmO388gNhN05BZLyL5SXgv88XuTtC2M9trYoiYPf2KSc_GReOhy-z1qyy6Cf1-6oc6677jRgv&_nc_zt=23&_nc_ht=scontent.fmnl13-4.fna&_nc_gid=jRp05ff9o_itGvtVxCU23Q&oh=00_AftaKM3XMGHvo88MmciIVcqVB65GNzV6-B4wDQB8f1phbA&oe=698BAA7C", 
+    tag: "Modern Fusion",
+    desc: "Where rustic charm meets contemporary Filipino flavors. Famous for its cozy atmosphere and dishes that feel like home with a gourmet twist."
   },
 ];
 

@@ -4,6 +4,7 @@ import History from "@/components/History";
 import Gallery from "@/components/Gallery";
 import FoodHub from "@/components/FoodHub";
 import Industries from "@/components/Industries";
+import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
@@ -19,6 +20,8 @@ export default function Home() {
       <Industries />
 
       <History />
+
+      <Footer />
     </main>
   );
 }

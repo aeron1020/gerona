@@ -2,44 +2,45 @@
 import { motion } from "framer-motion";
 
 const economicPillars = [
-  // THE BIG FRAMES (Identity)
+  
   {
-    title: "Rice, Corn & Rootcrops",
+    title: "Agriculture",
     size: "md:col-span-2 md:row-span-2",
-    img: "https://images.unsplash.com/photo-1530507629858-e4977d30e9e0?q=80&w=1200",
+    img: "https://upload.wikimedia.org/wikipedia/commons/d/de/Mount_Kanla-on.jpg",
     label: "The Green Heart",
-    desc: "The backbone of Gerona's wealth. From vast rice paddies to the famous sweet corn and high-yield rootcrops, we feed the region with sustainable, traditional farming.",
+    desc: "The backbone of Gerona's wealth. From vast rice paddies to the famous sugarcane, sweet corn and high-yield rootcrops, we feed the region with sustainable, traditional farming.",
   },
   {
     title: "Caturay Silawan Art",
     size: "md:col-span-1 md:row-span-2",
-    img: "https://images.unsplash.com/photo-1547448415-e9f5b28e570d?q=80&w=800",
+    img: "https://geronatarlac.gov.ph/wp-content/uploads/2020/12/79708625_754266858406138_134784929971044352_o.jpg",
     label: "Artisanal Light",
     desc: "Where Brgy. Caturay artisans transform bamboo and spirit into the 'Silawan'—lanterns that define the Tarlac night. A heritage industry of pure craftsmanship.",
   },
 
-  // THE PRECISION FRAMES (Industrial Partners)
+  
   {
-    title: "CP Foods",
+    title: "CP Foods Gerona",
     size: "md:col-span-1 md:row-span-1",
-    img: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=600",
+    img: "https://geronatarlac.gov.ph/wp-content/uploads/2020/12/1200px-Charoen_Pokphand_Foods_logo.svg_-1024x1006.png",
     label: "Partner",
     desc: "Global leader in agri-production.",
   },
   {
-    title: "Oishi (Liwayway)",
+   title: "Inuyat Taffy",
     size: "md:col-span-1 md:row-span-1",
-    img: "https://images.unsplash.com/photo-1566576721346-d4a3b4eaad5b?q=80&w=600",
-    label: "Partner",
-    desc: "National snack manufacturing hub.",
+    img: "https://files.agriculture.com.ph/2025/09/6-2-744x558.jpg", 
+    label: "Local Gold",
+    desc: "Gerona's signature pulled sugarcane taffy. A traditional sweet industry that turns raw cane into golden, chewy perfection, unique to our heritage."
   },
   {
-    title: "Nature Spring",
+    title: "Bignay Wine",
     size: "md:col-span-1 md:row-span-1",
-    img: "https://images.unsplash.com/photo-1555664424-778a1e5e1b48?q=80&w=600",
-    label: "Partner",
-    desc: "Essential hydration logistics.",
+    img: "https://upload.wikimedia.org/wikipedia/commons/2/26/Bugnay_wine.jpg", 
+    label: "Artisanal Fermentation",
+    desc: "From wild berries to premium bottles. Gerona's Bignay wine industry represents our shift into high-value agricultural processing and craft spirits."
   },
+ 
 ];
 
 export default function Industries() {
@@ -80,7 +81,7 @@ export default function Industries() {
 
               <img
                 src={card.img}
-                className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105 opacity-40 group-hover:opacity-60"
+                className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105 opacity-60 group-hover:opacity-100"
                 alt={card.title}
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#000a10] via-[#000a10]/20 to-transparent" />
