@@ -1,208 +1,89 @@
-// "use client";
-// import { motion, useScroll, useTransform } from "framer-motion";
-// import { useRef } from "react";
-
-// const PlaceCard = ({ item, index }: { item: any; index: number }) => {
-//   const containerRef = useRef(null);
-  
-//   const { scrollYProgress } = useScroll({
-//     target: containerRef,
-//     offset: ["start end", "end start"],
-//   });
-
-//   // Smooth Apple-style transitions
-//   const scale = useTransform(scrollYProgress, [0, 0.5], [1.3, 1]);
-//   const opacity = useTransform(scrollYProgress, [0.3, 0.5, 0.8], [0, 1, 0]);
-//   const y = useTransform(scrollYProgress, [0.3, 0.5], [80, 0]);
-
-//   return (
-//     <div ref={containerRef} className="h-[200vh] relative">
-//       <div className="sticky top-0 h-screen w-full overflow-hidden">
-//         {/* Cinematic Background */}
-//         <motion.div style={{ scale }} className="absolute inset-0 z-0">
-//           <img 
-//             src={item.img} 
-//             alt={item.title}
-//             className="w-full h-full object-cover brightness-[0.45]"
-//           />
-//           <div className="absolute inset-0 bg-gradient-to-b from-ocean-900/60 via-transparent to-ocean-900/90" />
-//         </motion.div>
-
-//         {/* Story Content */}
-//         <motion.div 
-//           style={{ opacity, y }}
-//           className="relative z-10 h-full flex flex-col items-center justify-center px-6 text-center text-white"
-//         >
-//           <span className="px-5 py-1.5 rounded-full border border-white/20 backdrop-blur-xl text-[10px] font-black uppercase tracking-[0.4em] mb-8 bg-white/5">
-//             {item.category}
-//           </span>
-          
-//           <h3 className="text-5xl md:text-8xl font-black mb-6 tracking-tighter leading-none">
-//             {item.title}
-//           </h3>
-          
-//           <p className="text-lg md:text-2xl font-medium text-blue-100/70 max-w-3xl leading-relaxed italic">
-//             "{item.desc}"
-//           </p>
-          
-//           {/* Scroll Progress Line */}
-//           <div className="mt-16 w-px h-32 bg-gradient-to-b from-ocean-accent to-transparent opacity-40" />
-//         </motion.div>
-//       </div>
-//     </div>
-//   );
-// };
-
-// export default function PlacesToVisit() {
-//   const landmarks = [
-//     {
-//       title: "St. Catherine of Alexandria",
-//       category: "The Spiritual Anchor",
-//       desc: "Step into the oldest parish in town, where history is etched into every stone. A 19th-century sanctuary that has witnessed the birth and growth of Gerona.",
-//       img: "https://images.unsplash.com/photo-1548625361-195feee10f8c?q=80&w=1200",
-//     },
-//     {
-//       title: "La Sagrada Familia",
-//       category: "A Sanctuary of Peace",
-//       desc: "Located in the quiet outskirts, this church offers a modern architectural embrace for those seeking a moment of silent reflection and prayer.",
-//       img: "https://images.unsplash.com/photo-1471107340929-a87cd0f5b5f3?q=80&w=1200",
-//     },
-//     {
-//       title: "Shrine of St. Josemaria Escriva",
-//       category: "Modern Pilgrimage",
-//       desc: "A beacon of contemporary faith. Its majestic structure and serene grounds invite travelers from across the region to experience peace.",
-//       img: "https://images.unsplash.com/photo-1518005020251-58296b8646d1?q=80&w=1200",
-//     },
-//     {
-//       title: "Silawan Festival",
-//       category: "A Town in Bloom",
-//       desc: "When the streets come alive with the rhythm of 'Ragsak' and 'Ranyag.' It is a celebration of light, culture, and the resilient Geroniano spirit.",
-//       img: "https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?q=80&w=1200",
-//     },
-//     {
-//       title: "Belenismo sa Gerona",
-//       category: "The Art of Devotion",
-//       desc: "Witness the town transform during the Christmas season, as intricately crafted Belens light up our nights, showcasing the creativity of our local artisans.",
-//       img: "https://images.unsplash.com/photo-1511268594014-0e9d1ba5c33e?q=80&w=1200",
-//     }
-//   ];
-
-//   return (
-//     <section id="gallery" className="bg-ocean-900">
-//       {/* Introduction Header */}
-//       <div className="h-screen flex items-center justify-center text-center px-6">
-//         <div>
-//           <motion.div
-//             initial={{ opacity: 0, scale: 0.9 }}
-//             whileInView={{ opacity: 1, scale: 1 }}
-//             className="mb-8 flex justify-center"
-//           >
-//             <img 
-//               src="https://geronatarlac.gov.ph/wp-content/uploads/2021/04/gerona-36156667.png" 
-//               className="w-24 h-24 object-contain" 
-//               alt="Official Logo" 
-//             />
-//           </motion.div>
-//           <motion.h2 
-//             initial={{ y: 20, opacity: 0 }}
-//             whileInView={{ y: 0, opacity: 1 }}
-//             className="text-7xl md:text-9xl font-black text-white tracking-tighter"
-//           >
-//             Places to Visit.
-//           </motion.h2>
-//           <motion.p 
-//             initial={{ opacity: 0 }}
-//             whileInView={{ opacity: 1 }}
-//             transition={{ delay: 0.3 }}
-//             className="text-ocean-accent font-black tracking-[0.5em] uppercase text-xs mt-6"
-//           >
-//             Scroll to begin the journey
-//           </motion.p>
-//         </div>
-//       </div>
-
-//       {/* The Landmark Story Chapters */}
-//       {landmarks.map((item, index) => (
-//         <PlaceCard key={index} item={item} index={index} />
-//       ))}
-      
-//       {/* Transition to next section */}
-//       <div className="h-[40vh] bg-gradient-to-b from-ocean-900 to-white" />
-//     </section>
-//   );
-// }
-
 "use client";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 
 const PlaceCard = ({ item, index }: { item: any; index: number }) => {
   const containerRef = useRef(null);
-  
+
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start end", "end start"],
   });
 
-  // Apple-style motion transforms
+  // Main Background Scale
   const scale = useTransform(scrollYProgress, [0, 0.5], [1.2, 1]);
+  // Text & Main Content Opacity
   const opacity = useTransform(scrollYProgress, [0.2, 0.4, 0.8], [0, 1, 0]);
-  const textY = useTransform(scrollYProgress, [0.2, 0.4], [60, 0]);
-  const infoX = useTransform(scrollYProgress, [0.4, 0.6], [50, 0]);
+
+  // Moves from right to left as you scroll down the 200vh section
+  const xRoll = useTransform(scrollYProgress, [0.3, 0.7], ["20%", "-20%"]);
 
   return (
-    <div ref={containerRef} className="h-[200vh] relative">
+    <div ref={containerRef} className="h-[250vh] relative">
+      {" "}
+      {/* Increased height for longer scroll feel */}
       <div className="sticky top-0 h-screen w-full overflow-hidden">
         {/* Background Layer */}
         <motion.div style={{ scale }} className="absolute inset-0 z-0">
-          <img 
-            src={item.img} 
+          <img
+            src={item.img}
             alt={item.title}
-            className="w-full h-full object-cover brightness-[0.4]"
+            className="w-full h-full object-cover brightness-[0.35]"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-ocean-900/60 via-transparent to-ocean-900/90" />
         </motion.div>
 
-        {/* Progress Line (Left Side) */}
-        <div className="absolute left-10 top-1/4 h-1/2 w-[1px] bg-white/10 hidden lg:block">
-           <motion.div 
-            style={{ scaleY: scrollYProgress }} 
-            className="w-full h-full bg-ocean-accent origin-top" 
-           />
-        </div>
-
         {/* Main Story Content */}
-        <motion.div 
-          style={{ opacity, y: textY }}
-          className="relative z-10 h-full flex flex-col items-center justify-center px-6 text-center text-white"
+        <motion.div
+          style={{ opacity }}
+          className="relative z-10 pt-20 h-full flex flex-col items-center justify-start px-6 text-center text-white"
         >
           <span className="px-5 py-1.5 rounded-full border border-white/20 backdrop-blur-xl text-[10px] font-black uppercase tracking-[0.4em] mb-8 bg-white/5 shadow-2xl">
             {item.category}
           </span>
-          <h3 className="text-6xl md:text-9xl font-black mb-8 tracking-tighter leading-none">
+          <h3 className="text-6xl md:text-9xl font-black mb-4 tracking-tighter leading-none">
             {item.title}
           </h3>
-          <p className="text-lg md:text-2xl font-medium text-blue-100/70 max-w-3xl leading-relaxed italic border-l-2 border-ocean-accent/30 pl-6">
+          <p className="text-lg md:text-xl font-medium text-blue-100/60 max-w-2xl leading-relaxed italic border-ocean-accent/30">
             "{item.desc}"
           </p>
         </motion.div>
 
-        {/* Floating "Fast Fact" HUD (Bottom Right) */}
-        <motion.div 
-          style={{ opacity, x: infoX }}
-          className="absolute bottom-12 right-6 md:right-12 z-20 glass p-6 rounded-[2rem] max-w-[280px] border-white/20 shadow-2xl"
+        {/* ROLLING MINI GALLERY (The "Key Feature") */}
+        <div className="absolute bottom-1/4 w-full overflow-visible z-20 pointer-events-none">
+          <motion.div
+            style={{ x: xRoll, opacity }}
+            className="flex gap-8 px-[10%]"
+          >
+            {item.subImages.map((src: string, i: number) => (
+              <motion.div
+                key={i}
+                whileHover={{ scale: 1.05 }}
+                className="flex-shrink-0 w-64 h-40 md:w-80 md:h-52 rounded-3xl overflow-hidden border-2 border-white/20 glass shadow-2xl rotate-2 group"
+              >
+                <img
+                  src={src}
+                  className="w-full h-full object-cover grayscale-[0.5] group-hover:grayscale-0 transition-all duration-500"
+                  alt="Detail"
+                />
+                <div className="absolute inset-0 bg-ocean-500/20 mix-blend-overlay" />
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
+
+        {/* 4. Floating HUD (Bottom Right) */}
+        <motion.div
+          style={{ opacity }}
+          className="absolute bottom-12 right-6 md:right-12 z-30 glass p-6 rounded-[2.5rem] max-w-[280px] border-white/20"
         >
-          <div className="flex items-center gap-3 mb-3">
-             <div className="w-2 h-2 rounded-full bg-ocean-accent animate-pulse" />
-             <span className="text-[10px] font-black uppercase tracking-widest text-ocean-accent">Visitor Insight</span>
-          </div>
-          <p className="text-white text-sm font-bold leading-snug mb-2">{item.fastFactTitle}</p>
-          <p className="text-white/60 text-[11px] leading-relaxed">{item.fastFactBody}</p>
-          
-          <button className="mt-4 text-[10px] font-black text-white flex items-center gap-2 group">
-            LOCATE ON MAP 
-            <span className="group-hover:translate-x-1 transition-transform">→</span>
-          </button>
+          <p className="text-[10px] font-black uppercase tracking-widest text-ocean-accent mb-2">
+            Fast Fact
+          </p>
+          <p className="text-white text-sm font-bold leading-snug">
+            {item.fastFactTitle}
+          </p>
+          <p className="text-white/60 text-[11px] mt-2">{item.fastFactBody}</p>
         </motion.div>
       </div>
     </div>
@@ -214,92 +95,121 @@ export default function PlacesToVisit() {
     {
       title: "St. Catherine",
       category: "The Spiritual Anchor",
-      desc: "An 1844 cornerstone of faith, the St. Catherine of Alexandria Parish Church remains the soul of Gerona's heritage.",
-      img: "https://images.unsplash.com/photo-1548625361-195feee10f8c?q=80&w=1200",
+      desc: "An 1844 cornerstone of faith, the soul of Gerona's heritage.",
+      img: "https://geronatarlac.gov.ph/wp-content/uploads/2020/12/9493696084_f9b8dd597b_b.jpg",
+      subImages: [
+        "https://geronatarlac.gov.ph/wp-content/uploads/2020/12/125764099_2492415657723764_588749695209812990_n.jpg",
+        "https://scontent.fcrk1-2.fna.fbcdn.net/v/t39.30808-6/593256598_1325587992912869_5474903782930946189_n.jpg?_nc_cat=110&ccb=1-7&_nc_sid=f727a1&_nc_eui2=AeGPKscwjyZRNZSi6GSsuTZNlahMlCaGHv-VqEyUJoYe_0QVXwZXDYDDC3ee3ve2d3Qao__RALbTM6_JWSrIsbHN&_nc_ohc=ZpwSI6PjTLYQ7kNvwFI6nWi&_nc_oc=AdmMAoQFDmn5lFjl0BkwQHGRWlECdXuGdChsBRnAY91Hr_nrLBPtmDomc_3JXqzTb5s&_nc_zt=23&_nc_ht=scontent.fcrk1-2.fna&_nc_gid=NMPJlVpAKDk-zMKv9B4WLw&oh=00_Afv-XDCmPBkaYAJGRiWKKE-ohcSTNjzwhXxrKbRtWrqnDg&oe=698A53EB",
+        "https://scontent.fcrk1-4.fna.fbcdn.net/v/t39.30808-6/594965337_1325597462911922_6796891635602373441_n.jpg?_nc_cat=102&ccb=1-7&_nc_sid=f727a1&_nc_eui2=AeGZmICL5yf9pBfs7gmRgM542Pv_XkdrhWPY-_9eR2uFY2JdPashxXMfNSQjdRTfwyobYADvqC7qIXxi8qauzDFz&_nc_ohc=kL6Gr9mcFx4Q7kNvwFOqkI7&_nc_oc=AdkSmbkjrPhq_J4FkzO9gdO2SsO39pAJHwp283XgzCfFX_ZFr3F9Llwl7-w7y0tMRHs&_nc_zt=23&_nc_ht=scontent.fcrk1-4.fna&_nc_gid=q-j86jMdbRr0X_8co94bQw&oh=00_Aft8JBmD_BEvW6mdoc1TcwXgC7RlME9BusRvvJj_tl4FWQ&oe=698A6B4B",
+      ],
       fastFactTitle: "Architectural Heritage",
-      fastFactBody: "Features a classic Spanish-colonial baroque facade and serves as the seat of major town festivities."
+      fastFactBody: "Classic Spanish-colonial baroque facade.",
     },
     {
-      title: "La Sagrada",
+      title: "La Sagrada Familia",
       category: "A Sanctuary of Peace",
-      desc: "Located in the quiet outskirts, this church offers a modern architectural embrace for those seeking silent reflection.",
-      img: "https://images.unsplash.com/photo-1471107340929-a87cd0f5b5f3?q=80&w=1200",
+      desc: "Modern architectural embrace for silent reflection.",
+      img: "https://geronatarlac.gov.ph/wp-content/uploads/2021/04/1200px-4104La_Sagrada_Familia_Parish_Church_of_Gerona_West_14.jpg",
+      subImages: [
+        "https://geronatarlac.gov.ph/wp-content/uploads/2021/04/101591625_2480167188752491_176114451072679936_n-500x667.jpg",
+        "https://geronatarlac.gov.ph/wp-content/uploads/2021/04/27500305_1210619309040625_5168841887461512854_o-500x667.jpg",
+        "https://geronatarlac.gov.ph/wp-content/uploads/2021/04/92965805_2366811846754693_4376622595756261376_n.jpg",
+      ],
       fastFactTitle: "Modern Sanctuary",
-      fastFactBody: "Known for its unique contemporary roofline and serene garden paths perfect for meditation."
+      fastFactBody: "Unique contemporary roofline and serene paths.",
     },
     {
-      title: "Josemaria Escriva",
+      title: "St. Josemaría Escrivá",
       category: "Modern Pilgrimage",
-      desc: "A beacon of contemporary faith. Its majestic structure invites travelers from across the region to experience peace.",
-      img: "https://images.unsplash.com/photo-1518005020251-58296b8646d1?q=80&w=1200",
-      fastFactTitle: "Regional Landmark",
-      fastFactBody: "A major pilgrimage site in Tarlac dedicated to the patron saint of ordinary life."
+      desc: "Asia's first shrine dedicated to the Saint of Ordinary Life.",
+      img: "https://geronatarlac.gov.ph/wp-content/uploads/2020/12/37023034_194427647906650_2722850536557641728_o.jpg",
+      subImages: [
+        "https://scontent.fcrk1-3.fna.fbcdn.net/v/t39.30808-6/309685739_472295651494520_8042631185577958951_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=6ee11a&_nc_eui2=AeGvLUVHsR0cLtEqhizjGSCI3WGnvLh85k_dYae8uHzmTyyMazqZU04A2kGF_q4BVwwaF4sCxbPyZ_7G-Jn-_z18&_nc_ohc=sYJAiV4Ec7cQ7kNvwHho8P7&_nc_oc=AdlMoOO2BXdOm_6h5N-Xgc38ApX6wIpJoxYYcIAaTBMIO9DvcpCQ8_FDvqxHTsyCX1M&_nc_zt=23&_nc_ht=scontent.fcrk1-3.fna&_nc_gid=8QWWZEkyYVuHzx4D1VRmXA&oh=00_AfvT2m66So6A64sh5gHt7PNoAAIeSm9SF08COKF1ZmGw2A&oe=698A5CDD",
+        "https://scontent.fcrk1-4.fna.fbcdn.net/v/t39.30808-6/589209673_1294858246018259_7811904409663450683_n.jpg?_nc_cat=102&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeEZhzOoqNdSJD704veV03GtTG0G8vvcGRlMbQby-9wZGeEEarFgBtWGPnKhipWMyXaTfHFlG2ffSaXZRMt79z3Z&_nc_ohc=eEuhn1l8faQQ7kNvwFY0VQl&_nc_oc=AdlpWqPo9wVQ31c6clPDLvI3UmO6llhPSE3zo-61e3moosSR8VSb4fCxjwXeizkIMT4&_nc_zt=23&_nc_ht=scontent.fcrk1-4.fna&_nc_gid=nNZIqpGTpXGb6cJudCZYxg&oh=00_AfuRAxpdMJhX5gRbuIA17f6eF9ZXY89ieHXZbWpAkbl-Wg&oe=698A72D0",
+        "https://scontent.fcrk1-3.fna.fbcdn.net/v/t39.30808-6/588843587_1294858329351584_7013221010901533648_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeFo0bYzyNaEyil3KjuxjSUqBHOmhhQcMkMEc6aGFBwyQ18qyTkv0cho2qavzIhb4GGM6sjWWPf0mtxyWCANG2QW&_nc_ohc=TBoEgIxlbj4Q7kNvwEbKX-C&_nc_oc=AdnfXgpfMM_kxx6gGPMOc5kvroxdbnUVE42bnnuH5qIQkn44xeqY50fIPNfs1QdyM3g&_nc_zt=23&_nc_ht=scontent.fcrk1-3.fna&_nc_gid=uJeFljgc7RhI7Sz_jFt-Ow&oh=00_AfuOix9htb5FO12q4rAY6KPN6QB1Z1ezYwnISxzSYQW3TA&oe=698A77EC",
+      ],
+      fastFactTitle: "A Place of Retreat",
+      fastFactBody:
+        "The shrine features beautiful outdoor drive-through stations of the cross, allowing for a unique and socially distanced prayer experience.",
     },
     {
       title: "Silawan Festival",
       category: "A Town in Bloom",
-      desc: "When the streets come alive with the rhythm of 'Ragsak' and 'Ranyag.' A celebration of light and resilient spirit.",
-      img: "https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?q=80&w=1200",
+      desc: "A celebration of light and resilient spirit.",
+      img: "https://scontent.fcrk1-2.fna.fbcdn.net/v/t39.30808-6/588246373_1221761773181588_4885668568763955987_n.jpg?stp=cp6_dst-jpg_tt6&_nc_cat=110&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeHvaH2_75FueZiea-ryHIbeiu06FsWh5BCK7ToWxaHkELgVtG8cNJxSVWHrDQdd-jTIcF7SIj1fljfUV0PnBEZv&_nc_ohc=z5SbkclL4O8Q7kNvwHKpEDp&_nc_oc=AdmxeAjzjRYJzrjKuo_QxIy8KxCAAWhmXUu5RleDcBKQKD1SUtFy1vBbh6ny8nw9I3U&_nc_zt=23&_nc_ht=scontent.fcrk1-2.fna&_nc_gid=EaGGvo6nttZJDJ0izJbZZA&oh=00_AfsSJmcZKA_gTI7vn3s_GL2xszeUd168QfOxhTIViWGpLg&oe=698A3ED8",
+      subImages: [
+        "https://geronatarlac.gov.ph/wp-content/uploads/2020/12/78846702_745440479288776_1624799382345875456_n-500x333.jpg",
+        "https://geronatarlac.gov.ph/wp-content/uploads/2020/12/77246356_745445849288239_7777025324432228352_n.jpg",
+        "https://scontent.fcrk1-4.fna.fbcdn.net/v/t39.30808-6/589577616_1221774586513640_3854028491944652901_n.jpg?stp=cp6_dst-jpg_tt6&_nc_cat=111&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeEl0tSAxAeRKqoEsLJrnoIOPF_I5IdrL688X8jkh2svryPuf6AlFt12FdpqU3v25RItOxj17_ZOFKlfP-0585kS&_nc_ohc=gXbIsZNq_CgQ7kNvwGSBJr8&_nc_oc=Adm6cwdxDyQlqG7jUwPIeBA0xs032Sb15rnFy8swaZM8_Q74tKEIjvThGtQy0080Sgc&_nc_zt=23&_nc_ht=scontent.fcrk1-4.fna&_nc_gid=D5j1rPJ47SaTan8InF14SQ&oh=00_Aft5-s8jBQr5k9dPUEqZSsj8RC4eVYY-78Ipk1dX3vh-Jw&oe=698A65E1",
+      ],
       fastFactTitle: "Annual Highlight",
-      fastFactBody: "Celebrated every November featuring street dancing, light displays, and local trade fairs."
+      fastFactBody: "Celebrated every November with street dancing.",
     },
     {
       title: "Belenismo",
       category: "The Art of Devotion",
-      desc: "Intricately crafted Belens light up our nights, showcasing the immense creativity of our local artisans.",
-      img: "https://images.unsplash.com/photo-1511268594014-0e9d1ba5c33e?q=80&w=1200",
-      fastFactTitle: "Tarlac's Pride",
-      fastFactBody: "Gerona is a frequent top contender in the province-wide Nativity scene making competition."
-    }
+      desc: "A breathtaking display of faith and ingenuity.",
+      img: "https://geronatarlac.gov.ph/wp-content/uploads/2022/11/312880782_437341071915531_3526031140592465969_n-1536x1023.jpg",
+      subImages: [
+        "https://scontent.fcrk1-5.fna.fbcdn.net/v/t39.30808-6/599960832_894406309599020_5977958452528105256_n.jpg?_nc_cat=104&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeEaNsqd1h01FPOFHmpAkMWd-JYYJDox7IP4lhgkOjHsg141zREuyhQlpnnS7YZ9uFgIF0TyKBSALq-CjtRFLj5y&_nc_ohc=HVs5LTlBEy0Q7kNvwHT7XOX&_nc_oc=AdnA3FvevEeb8RMxaqzcW1SGR4i10MwLZ4akgKmatJnHZrZb5yW1Ga97tp1NeSi2J_w&_nc_zt=23&_nc_ht=scontent.fcrk1-5.fna&_nc_gid=jtZ9f12xWivsVSLRlxaQtw&oh=00_Afu8Z69y6kIuZd_PN0Ib926mc9DzQmrY0PFNZYfKkBHh2A&oe=698A4EED",
+        "https://scontent.fcrk1-5.fna.fbcdn.net/v/t39.30808-6/597390838_894260676280250_3592451471984417663_n.jpg?_nc_cat=104&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeGv8PUfvOIKGKPdI3VD_UJAd2YtF-dsNaZ3Zi0X52w1pj6uWDeI9CdMDMB909YYrhC7aUN-RR7e3m_c9IIbGaUu&_nc_ohc=utbcy1TtNzwQ7kNvwEl0crb&_nc_oc=AdkCmJyYA7uOpR1AiMTbFh72LE8oRYcZ94UaLohb5CYZ_geIrPRUq9UyppgywSKlews&_nc_zt=23&_nc_ht=scontent.fcrk1-5.fna&_nc_gid=kTUN7Nk5JCwpCZwCgCX-XA&oh=00_AfseHz6fGm0n1uSJQh7tRK9cih7NPkGv14Jg8_Nuw6plrg&oe=698A42B4",
+        "https://scontent.fcrk1-2.fna.fbcdn.net/v/t39.30808-6/477449605_935023288813971_8781538891694176745_n.jpg?_nc_cat=110&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeEWN9HcOyl2FubDJE1dsW2z8_4e20PKGpHz_h7bQ8oakWiQpQ128Szr1501tvvgJdROOFviU3zgVhSVsTj3Ac1J&_nc_ohc=2XXg5gLDXfgQ7kNvwGC949Y&_nc_oc=AdnvknGNWFVpfDWtyTFzeLyQOAtpxQWRN2ouxcgo0DZm9R_2ubCcQf8AwfjncNSz64o&_nc_zt=23&_nc_ht=scontent.fcrk1-2.fna&_nc_gid=P-1Uzf6WmZX04c1u8G2Zqw&oh=00_Afunf_8EVa_xmBt41AWuIWVL8cR7r64BTDv3M5JM72PhqA&oe=698A6D78",
+      ],
+      fastFactTitle: "Christmas Capital Pride",
+      fastFactBody:
+        "Gerona is a multi-awarded participant in the province-wide Belen-making competition every December.",
+    },
   ];
 
   return (
     <section id="places" className="bg-ocean-900">
-      <div className="h-screen flex items-center justify-center text-center px-6">
-        <div>
-          <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} className="mb-8">
-            <img src="https://geronatarlac.gov.ph/wp-content/uploads/2021/04/gerona-36156667.png" className="w-20 h-20 mx-auto" alt="Logo" />
-          </motion.div>
-          <h2 className="text-7xl md:text-[10rem] font-black text-white tracking-tighter uppercase italic opacity-20 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap pointer-events-none">
-            Explore Gerona
-          </h2>
-          <motion.h2 className="text-6xl md:text-8xl font-black text-white relative z-10 tracking-tight">
-            Places to Visit.
-          </motion.h2>
-          <p className="text-ocean-accent font-black tracking-[0.5em] uppercase text-[10px] mt-4">Scroll to begin the tour</p>
+      <div className="relative h-screen flex items-center justify-center overflow-hidden bg-ocean-900">
+        {/* 1. Animated Background Element */}
+        <div className="absolute inset-0 z-0">
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-ocean-500/20 via-transparent to-transparent animate-pulse" />
+          <img
+            src="https://geronatarlac.gov.ph/wp-content/uploads/2020/12/Image-3.jpg"
+            className="w-full h-full object-cover opacity-30 scale-110 blur-[2px]"
+            alt="Background Texture"
+          />
         </div>
+
+        {/* 2. The Main Content */}
+        <div className="relative z-10 text-center px-6">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, ease: "easeOut" }}
+          >
+            <span className="inline-block px-4 py-1.5 mb-6 text-[10px] font-black tracking-[0.5em] text-ocean-accent uppercase border border-ocean-accent/30 rounded-full backdrop-blur-md">
+              Curated Experience
+            </span>
+
+            <h2 className="relative text-7xl md:text-[10rem] font-black text-white tracking-tighter leading-none">
+              Places <br className="md:hidden" />
+              <span className="text-transparent bg-clip-text bg-gradient-to-b from-white via-white/50 to-transparent">
+                to Visit.
+              </span>
+            </h2>
+
+            <motion.p
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              transition={{ delay: 0.5, duration: 1 }}
+              className="mt-8 text-blue-100/40 font-medium tracking-widest uppercase text-[10px] md:text-xs"
+            >
+              Scroll to explore the local landmarks — 01 / 05
+            </motion.p>
+          </motion.div>
+        </div>
+
+        {/* 3. Bottom Gradient Blend */}
+        <div className="absolute bottom-0 left-0 right-0 h-64 bg-gradient-to-t from-ocean-900 to-transparent z-20" />
       </div>
 
       {landmarks.map((item, index) => (
         <PlaceCard key={index} item={item} index={index} />
       ))}
-
-      {/* Summary Table Section */}
-      <section className="py-32 bg-white rounded-t-[4rem] px-6">
-        <div className="max-w-4xl mx-auto">
-          <h3 className="text-3xl font-black text-ocean-900 mb-12 text-center">Traveler's Quick Guide</h3>
-          <div className="overflow-hidden glass rounded-3xl border-ocean-100">
-            <table className="w-full text-left border-collapse">
-              <thead>
-                <tr className="bg-ocean-900 text-white text-[10px] uppercase tracking-widest font-black">
-                  <th className="p-6">Destination</th>
-                  <th className="p-6">Primary Experience</th>
-                  <th className="p-6">Peak Season</th>
-                </tr>
-              </thead>
-              <tbody className="text-ocean-900/80 font-medium text-sm">
-                {landmarks.map((l, i) => (
-                  <tr key={i} className="border-b border-ocean-500/10 hover:bg-ocean-500/5 transition-colors">
-                    <td className="p-6 font-black">{l.title}</td>
-                    <td className="p-6">{l.category}</td>
-                    <td className="p-6">{i < 3 ? "All Year" : i === 3 ? "November" : "December"}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
     </section>
   );
 }
