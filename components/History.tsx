@@ -54,7 +54,7 @@ export default function History() {
       label: "Provincial Pillar",
       content:
         "With the creation of the Province of Tarlac by royal decree, Gerona was strategically integrated as one of its core municipalities. It has since served as a vital link between the northern and central plains of Luzon.",
-      img: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Tarlac_Provincial_Capitol_plaza_side_view_%28Romulo_Boulevard%2C_Tarlac_City%3B_07-23-2023%29.jpg/2560px-Tarlac_Provincial_Capitol_plaza_side_view_%28Romulo_Boulevard%2C_Tarlac_City%3B_07-23-2023%29.jpg",
+      img: "https://lh3.googleusercontent.com/gps-cs-s/AHVAweokNAz4U9hb0PzbmtWRawE-j66zi-io78PtGQjR2G4bb83IyZUjZ2Ai0TIJ9q5hYDluOhFDJ3aJPgV7OP8WG_BX1Uh-7gLmhnfhsitmXhKhGulM3zEuTg5uHUU1ggcE1GQkzD7-zA=s1360-w1360-h1020-rw",
       align: "left",
     },
   ];
