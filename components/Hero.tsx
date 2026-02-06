@@ -4,7 +4,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 export default function Hero() {
   const { scrollY } = useScroll();
 
-  // Parallax: Text moves slower than scroll for depth
+  // Parallax
   const textY = useTransform(scrollY, [0, 500], [0, 150]);
   const opacity = useTransform(scrollY, [0, 300], [1, 0]);
 

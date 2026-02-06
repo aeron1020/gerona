@@ -96,7 +96,7 @@ export default function Industries() {
                   {card.title}
                 </h3>
 
-                {/* Descriptive text only shows on the "Big Frames" or on Hover for small ones */}
+              
                 <p
                   className={`text-white/50 text-sm font-medium leading-relaxed max-w-sm transition-all duration-500 
                   ${i < 2 ? "opacity-100" : "opacity-0 group-hover:opacity-100 translate-y-4 group-hover:translate-y-0"}`}

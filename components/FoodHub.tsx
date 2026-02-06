@@ -86,7 +86,7 @@ export default function FoodHub() {
         <div
           ref={scrollRef}
           onScroll={() => {
-            // Optional: Detect scroll position to update activeIndex automatically
+            // Detect scroll position to update activeIndex automatically
           }}
           className="flex gap-8 px-[10%] overflow-x-auto no-scrollbar snap-x snap-mandatory pb-24"
           style={{ scrollBehavior: "smooth" }}
@@ -125,7 +125,7 @@ export default function FoodHub() {
           ))}
         </div>
 
-        {/* --- MINIMALIST DOT NAV --- */}
+     
         <div className="absolute bottom-10 left-1/2 -translate-x-1/2 z-30">
           <div className="flex items-center gap-2.5 px-5 py-3 glass rounded-full border border-ocean-900/5 shadow-xl backdrop-blur-xl">
             {eatSpots.map((_, i) => (
